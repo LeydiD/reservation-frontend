@@ -58,3 +58,31 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Design services around a single responsibility
 - Use the `providedIn: 'root'` option for singleton services
 - Use the `inject()` function instead of constructor injection
+
+## Recommended Project Structure
+
+- Organize source files according to feature modules and Angular element types.
+- The following structure is recommended for maintainability and scalability:
+
+  ```
+  src/
+    app/
+      components/    // Reusable presentational components (UI only, no app logic)
+      containers/    // Smart or feature components (handles state, logic, fetches)
+      services/      // Injectable Angular services
+      models/        // TypeScript interfaces and types (DTOs, business types)
+      directives/    // Reusable directives
+      pipes/         // Custom pipes
+      guards/        // Route guards
+      interceptors/  // HTTP interceptors
+      utils/         // Pure utility/helper functions (not Angular-specific)
+      core/          // Singleton services, core interceptors, core guards
+      shared/        // Shared modules, shared components, shared pipes, etc.
+      assets/        // Images, stylesheets, fonts, and other static assets
+      environments/  // Environment configuration files
+  ```
+
+- Feature-specific elements should be grouped inside a `features/feature-name/` directory, mirroring the main structure (components, services, models, etc.)
+- Use flat folders when there are only a few files of a type; use nested feature folders as the app grows.
+- Keep "dumb" (presentational) and "smart" (container) components separate for better reuse and testing.
+- Name files by their primary content type (e.g. `user.service.ts`, `user.component.ts`, `user.model.ts`).

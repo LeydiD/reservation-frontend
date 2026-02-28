@@ -1,0 +1,70 @@
+<section aria-labelledby="reservas-title">
+  <div class="header">
+    <h1 id="reservas-title">Reservas</h1>
+    <a routerLink="/reservas/nueva" class="btn-nueva">Nueva reserva</a>
+  </div>
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="loading">Cargando reservas…</p>
+  } @else {
+    <div class="table-wrapper">
+      <table class="reservas-table">
+        <caption class="visually-hidden">Listado de reservas con opción de cancelar</caption>
+        <thead>
+          <tr>
+            <th scope="col">Cliente</th>
+            <th scope="col">Fecha</th>
+            <th scope="col">Hora</th>
+            <th scope="col">Servicio</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (reserva of reservas(); track reserva.id) {
+            <tr>
+              <td>{{ reserva.customerName }}</td>
+              <td>{{ reserva.date }}</td>
+              <td>{{ reserva.time }}</td>
+              <td>{{ reserva.service }}</td>
+              <td>
+                @switch (reserva.status) {
+                  @case ('ACTIVE') {
+                    <span class="status-badge status-badge--active">Activa</span>
+                  }
+                  @case ('CANCELLED') {
+                    <span class="status-badge status-badge--cancelled">Cancelada</span>
+                  }
+                  @default {
+                    <span>{{ reserva.status }}</span>
+                  }
+                }
+              </td>
+              <td>
+                @if (reserva.status === 'ACTIVE') {
+                  <button
+                    type="button"
+                    class="btn-cancelar"
+                    [disabled]="cancelandoId() === reserva.id"
+                    [attr.aria-label]="'Cancelar reserva de ' + reserva.customerName"
+                    (click)="onCancelar(reserva)"
+                  >
+                    {{ cancelandoId() === reserva.id ? 'Cancelando…' : 'Cancelar' }}
+                  </button>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="empty">No hay reservas</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
